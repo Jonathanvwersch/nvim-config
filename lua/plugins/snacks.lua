@@ -53,6 +53,9 @@ return {
           },
           explorer = {
             title = "",
+            layout = {
+              auto_hide = { "input" },
+            },
           },
         },
       })
