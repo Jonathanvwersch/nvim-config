@@ -45,10 +45,13 @@ vim.api.nvim_create_autocmd({ "InsertLeavePre", "TextChanged", "TextChangedI" },
 })
 
 -- Hide tmux chrome when nvim starts, restore when it exits.
--- The tmux hooks only fire on pane/window *switches*, not when a process starts
--- in the current pane, so nvim must tell tmux directly.
+-- Run immediately on load — VimEnter has already fired by the time VeryLazy
+-- loads this file, so we can't use it. FocusGained covers re-entry after
+-- switching tmux windows and back.
 if os.getenv("TMUX") then
-  vim.api.nvim_create_autocmd("VimEnter", {
+  vim.fn.system("tmux set -g status off; tmux setw pane-border-status off")
+
+  vim.api.nvim_create_autocmd("FocusGained", {
     callback = function()
       vim.fn.system("tmux set -g status off; tmux setw pane-border-status off")
     end,

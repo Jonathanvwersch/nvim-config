@@ -1,6 +1,15 @@
 return {
   {
     "folke/snacks.nvim",
+    keys = {
+      {
+        "<leader>sg",
+        function()
+          Snacks.picker.grep({ cwd = LazyVim.root.git() })
+        end,
+        desc = "Grep (Git Root)",
+      },
+    },
     opts = function(_, opts)
       opts.dashboard = vim.tbl_deep_extend("force", opts.dashboard or {}, {
         enabled = false,
